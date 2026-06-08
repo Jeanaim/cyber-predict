@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber Prediction Matrix & Bet261</title>
+    <title>Cyber Prediction Matrix - Live Feed</title>
     <style>
         :root {
             --bg-black: #030305;
@@ -24,41 +24,11 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            gap: 15px;
-        }
-
-        /* Liens d'accès rapides en haut */
-        .cyber-nav {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .nav-btn {
-            flex: 1;
-            background: #121225;
-            border: 1px solid var(--cyber-cyan);
-            color: var(--cyber-cyan);
-            padding: 10px;
-            text-align: center;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: bold;
-            text-transform: uppercase;
-            box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .nav-btn:hover {
-            background: var(--cyber-cyan);
-            color: #000;
-            box-shadow: 0 0 15px var(--cyber-cyan);
         }
 
         .cyber-container {
             width: 100%;
-            max-width: 480px;
+            max-width: 550px;
             background: var(--panel-bg);
             border: 2px solid var(--cyber-cyan);
             border-radius: 4px;
@@ -69,7 +39,7 @@
         }
 
         .cyber-container::before {
-            content: "ONLINE_PREDICTION_SYSTEM";
+            content: "AUTOMATED_LIVE_FEED_SYSTEM";
             position: absolute;
             top: -11px;
             left: 15px;
@@ -91,226 +61,109 @@
             letter-spacing: 1px;
         }
 
-        h1 span {
-            color: var(--cyber-cyan);
-            text-shadow: 0 0 8px var(--cyber-cyan);
-        }
+        h1 span { color: var(--cyber-cyan); text-shadow: 0 0 8px var(--cyber-cyan); }
 
-        .input-group {
+        .update-tag {
+            text-align: center;
+            font-size: 11px;
+            color: var(--cyber-pink);
             margin-bottom: 15px;
         }
 
-        label {
-            display: block;
-            font-size: 11px;
-            color: var(--cyber-cyan);
-            margin-bottom: 5px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        input {
+        /* Tableau Cyberpunk */
+        .matrix-table {
             width: 100%;
-            background: #05050a;
-            border: 1px solid var(--cyber-cyan);
-            padding: 12px;
-            color: #fff;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            outline: none;
-            box-sizing: border-box;
-            box-shadow: inset 0 0 5px rgba(0, 240, 255, 0.2);
-        }
-
-        input:focus {
-            border-color: var(--cyber-pink);
-            box-shadow: 0 0 10px var(--cyber-pink);
-        }
-
-        .btn-matrix {
-            width: 100%;
-            background: transparent;
-            color: var(--cyber-pink);
-            border: 2px solid var(--cyber-pink);
-            padding: 14px;
-            font-size: 14px;
-            font-weight: bold;
-            text-transform: uppercase;
-            cursor: pointer;
-            letter-spacing: 2px;
-            transition: all 0.2s ease;
-            margin-top: 10px;
-            box-shadow: 0 0 8px rgba(255, 0, 127, 0.2);
-        }
-
-        .btn-matrix:hover {
-            background: var(--cyber-pink);
-            color: #000;
-            box-shadow: 0 0 15px var(--cyber-pink);
-        }
-
-        .terminal-loader {
-            background: #030306;
-            border: 1px dashed var(--cyber-pink);
-            padding: 12px;
-            margin-top: 15px;
-            font-size: 11px;
-            color: var(--cyber-pink);
-            display: none;
-        }
-
-        .result-panel {
-            margin-top: 20px;
-            background: #04080f;
-            border: 1px solid var(--cyber-green);
-            padding: 15px;
-            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
-            display: none;
-        }
-
-        .result-header {
-            color: var(--cyber-green);
-            font-weight: bold;
-            text-align: center;
-            border-bottom: 1px solid var(--cyber-green);
-            padding-bottom: 6px;
-            margin-bottom: 10px;
+            border-collapse: collapse;
             font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-        .res-line {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-        .res-line:last-child { margin-bottom: 0; }
-        .label-cyber { color: #8a8a9e; }
-        .val-cyber { color: #fff; font-weight: bold; }
-        .val-cyber.glow { text-shadow: 0 0 5px var(--cyber-green); color: var(--cyber-green); }
-
-        /* Module de Prévisualisation Bet261 */
-        .bet-preview-box {
-            width: 100%;
-            max-width: 480px;
-            background: #000;
-            border: 1px solid var(--border-color);
             margin-top: 10px;
-            display: flex;
-            flex-direction: column;
         }
-        .bet-header {
-            background: #111;
-            padding: 8px;
-            font-size: 10px;
-            color: var(--cyber-pink);
+        .matrix-table th {
+            text-align: left;
+            padding: 10px;
+            color: var(--cyber-cyan);
+            border-bottom: 2px solid var(--cyber-cyan);
+            text-transform: uppercase;
+        }
+        .matrix-table td {
+            padding: 12px 10px;
             border-bottom: 1px solid var(--border-color);
-            text-align: center;
         }
-        iframe {
-            width: 100%;
-            height: 350px;
-            border: none;
-            background: #fff;
-        }
+        .match-title { font-weight: bold; color: #fff; }
+        .odds-sub { font-size: 10px; color: #8a8a9e; margin-top: 2px; }
+        .pred-1n2 { color: var(--cyber-green); font-weight: bold; }
+        .pred-score { color: var(--gold); font-weight: bold; color: #facc15; }
     </style>
 </head>
 <body>
 
-<div class="cyber-nav">
-    <a href="https://www.bet261.mg" target="_blank" class="nav-btn">🔗 Ouvrir Bet261 (Onglet Séparé)</a>
-</div>
-
 <div class="cyber-container">
-    <h1>MATRIX <span>PREDICT v1</span></h1>
+    <h1>MATRIX <span>LIVE SCRAPER</span></h1>
+    <div class="update-tag" id="last-update">[ Flux en attente de synchronisation... ]</div>
 
-    <div class="input-group">
-        <label>⚙️ ID du match ou de la Session</label>
-        <input type="text" id="eventID" placeholder="Ex: PARIS-VIRTUAL-25">
-    </div>
-
-    <div class="input-group" style="display: flex; gap: 10px;">
-        <div style="flex: 1;">
-            <label>📊 Cote [1]</label>
-            <input type="number" step="0.01" id="paramAlpha" placeholder="Ex: 1.85">
-        </div>
-        <div style="flex: 1;">
-            <label>📉 Cote [2]</label>
-            <input type="number" step="0.01" id="paramBeta" placeholder="Ex: 3.40">
-        </div>
-    </div>
-
-    <button class="btn-matrix" onclick="injecterDonnies()">LANCER LE DECODAGE</button>
-
-    <div class="terminal-loader" id="loader">
-        [>] Connexion aux serveurs virtuels...<br>
-        [>] Analyse des probabilités algorithmiques...<br>
-        [>] Extraction du verdict optimal en cours...
-    </div>
-
-    <div class="result-panel" id="resultBlock">
-        <div class="result-header">[ VERDICT DU SYSTÈME ]</div>
-        
-        <div class="res-line">
-            <span class="label-cyber">> Événement :</span>
-            <span class="val-cyber" id="res-target">-</span>
-        </div>
-        <div class="res-line">
-            <span class="label-cyber">> Prédiction Core :</span>
-            <span class="val-cyber glow" id="res-1n2">-</span>
-        </div>
-        <div class="res-line">
-            <span class="label-cyber">> Tendance Buts :</span>
-            <span class="val-cyber" id="res-qty">-</span>
-        </div>
-        <div class="res-line">
-            <span class="label-cyber">> Fiabilité :</span>
-            <span class="val-cyber" id="res-core" style="color: var(--cyber-cyan);">-</span>
-        </div>
-    </div>
-</div>
-
-<div class="bet-preview-box">
-    <div class="bet-header">[ MONITEUR INTEGRI DE BET261.MG ]</div>
-    <iframe src="https://www.bet261.mg" title="Bet261 Site"></iframe>
+    <table class="matrix-table">
+        <thead>
+            <tr>
+                <th>Match Virtuel</th>
+                <th>Algorithme 1N2</th>
+                <th>Buts & Score</th>
+            </tr>
+        </thead>
+        <tbody id="live-rows">
+            <tr>
+                <td colspan="3" style="text-align: center; color: #8a8a9e; padding: 20px;">
+                    Connexion au flux robotique en cours...
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
 <script>
-    function injecterDonnies() {
-        const id = document.getElementById('eventID').value || "MATCH-SESSION";
-        const a = parseFloat(document.getElementById('paramAlpha').value) || 0;
-        const b = parseFloat(document.getElementById('paramBeta').value) || 0;
-
-        if(!a || !b) {
-            alert("Veuillez entrer les cotes nécessaires pour le traitement.");
-            return;
-        }
-
-        document.getElementById('resultBlock').style.display = "none";
-        const loader = document.getElementById('loader');
-        loader.style.display = "block";
-
-        setTimeout(() => {
-            loader.style.display = "none";
-            document.getElementById('resultBlock').style.display = "block";
-
-            document.getElementById('res-target').innerText = id.toUpperCase();
+    // Le script va lire le fichier "cotes.json" qui est mis à jour par le robot GitHub
+    async function chargerDonniesAutomatiques() {
+        try {
+            const reponse = await fetch('cotes.json?t=' + new Date().getTime());
+            const donnees = await reponse.json();
             
-            if (a < b) {
-                document.getElementById('res-1n2').innerText = "AVANTAGE DOMICILE (1X)";
-                document.getElementById('res-qty').innerText = "Tendance Over 1.5 Buts";
-            } else {
-                document.getElementById('res-1n2').innerText = "AVANTAGE EXTÉRIEUR (X2)";
-                document.getElementById('res-qty').innerText = "Tendance Match Serré";
-            }
+            document.getElementById('last-update').innerText = `[ DERNIÈRE SYNCHRO SATELLITE : ${donnees.mise_a_jour} ]`;
+            
+            const tbody = document.getElementById('live-rows');
+            tbody.innerHTML = ""; // Vider
 
-            let securite = Math.round((1 / a) * 100);
-            if(securite > 98) securite = 95;
-            document.getElementById('res-core').innerText = securite + "% INDICE SIGNAL";
+            donnees.matchs.forEach(m => {
+                // Calculs algorithmiques en direct sur les cotes scrapées
+                let marge = (1/m.c1) + (1/m.cX) + (1/m.c2);
+                let p1 = (1/m.c1) / marge;
+                let p2 = (1/m.c2) / marge;
 
-        }, 1200); 
+                let prono = p1 > p2 ? "DOMICILE (1X)" : "EXTÉRIEUR (X2)";
+                if(Math.abs(p1 - p2) < 0.08) prono = "TRÈS SERRÉ (X)";
+
+                let buts = (m.c1 < 1.60 || m.c2 < 1.60) ? "Plus 2.5" : "Moins 2.5";
+                let score = p1 > p2 ? "2-1 / 2-0" : "1-2 / 0-2";
+
+                let row = `<tr>
+                    <td>
+                        <span class="match-title">${m.equipe_home} vs ${m.equipe_away}</span>
+                        <div class="odds-sub">Cotes : ${m.c1} | ${m.cX} | ${m.c2}</div>
+                    </td>
+                    <td class="pred-1n2">${prono}</td>
+                    <td>
+                        <span style="color:#fff;">${buts}</span><br>
+                        <span class="pred-score">${score}</span>
+                    </td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+
+        } catch (erreur) {
+            console.log("En attente de la première génération du fichier JSON par le robot...");
+        }
     }
+
+    // Charger les données immédiatement et actualiser toutes les minutes
+    chargerDonniesAutomatiques();
+    setInterval(chargerDonniesAutomatiques, 60000);
 </script>
 
 </body>
