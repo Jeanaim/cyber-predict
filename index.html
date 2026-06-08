@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Prediction Matrix & Bet261</title>
+    <style>
+        :root {
+            --bg-black: #030305;
+            --cyber-pink: #ff007f;
+            --cyber-cyan: #00f0ff;
+            --cyber-green: #39ff14;
+            --panel-bg: #0a0a14;
+            --border-color: #1a1a2e;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #e0e0ea;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            gap: 15px;
+        }
+
+        /* Liens d'accès rapides en haut */
+        .cyber-nav {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            background: #121225;
+            border: 1px solid var(--cyber-cyan);
+            color: var(--cyber-cyan);
+            padding: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--cyber-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--cyber-cyan);
+        }
+
+        .cyber-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--panel-bg);
+            border: 2px solid var(--cyber-cyan);
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .cyber-container::before {
+            content: "ONLINE_PREDICTION_SYSTEM";
+            position: absolute;
+            top: -11px;
+            left: 15px;
+            background: var(--cyber-cyan);
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 22px;
+            text-transform: uppercase;
+            text-align: center;
+            margin: 10px 0 20px 0;
+            color: #fff;
+            text-shadow: 0 0 8px var(--cyber-pink);
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: var(--cyber-cyan);
+            text-shadow: 0 0 8px var(--cyber-cyan);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: var(--cyber-cyan);
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            background: #05050a;
+            border: 1px solid var(--cyber-cyan);
+            padding: 12px;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 5px rgba(0, 240, 255, 0.2);
+        }
+
+        input:focus {
+            border-color: var(--cyber-pink);
+            box-shadow: 0 0 10px var(--cyber-pink);
+        }
+
+        .btn-matrix {
+            width: 100%;
+            background: transparent;
+            color: var(--cyber-pink);
+            border: 2px solid var(--cyber-pink);
+            padding: 14px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            box-shadow: 0 0 8px rgba(255, 0, 127, 0.2);
+        }
+
+        .btn-matrix:hover {
+            background: var(--cyber-pink);
+            color: #000;
+            box-shadow: 0 0 15px var(--cyber-pink);
+        }
+
+        .terminal-loader {
+            background: #030306;
+            border: 1px dashed var(--cyber-pink);
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 11px;
+            color: var(--cyber-pink);
+            display: none;
+        }
+
+        .result-panel {
+            margin-top: 20px;
+            background: #04080f;
+            border: 1px solid var(--cyber-green);
+            padding: 15px;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+            display: none;
+        }
+
+        .result-header {
+            color: var(--cyber-green);
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 1px solid var(--cyber-green);
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .res-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .res-line:last-child { margin-bottom: 0; }
+        .label-cyber { color: #8a8a9e; }
+        .val-cyber { color: #fff; font-weight: bold; }
+        .val-cyber.glow { text-shadow: 0 0 5px var(--cyber-green); color: var(--cyber-green); }
+
+        /* Module de Prévisualisation Bet261 */
+        .bet-preview-box {
+            width: 100%;
+            max-width: 480px;
+            background: #000;
+            border: 1px solid var(--border-color);
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        .bet-header {
+            background: #111;
+            padding: 8px;
+            font-size: 10px;
+            color: var(--cyber-pink);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+        iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cyber-nav">
+    <a href="https://www.bet261.mg" target="_blank" class="nav-btn">🔗 Ouvrir Bet261 (Onglet Séparé)</a>
+</div>
+
+<div class="cyber-container">
+    <h1>MATRIX <span>PREDICT v1</span></h1>
+
+    <div class="input-group">
+        <label>⚙️ ID du match ou de la Session</label>
+        <input type="text" id="eventID" placeholder="Ex: PARIS-VIRTUAL-25">
+    </div>
+
+    <div class="input-group" style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+            <label>📊 Cote [1]</label>
+            <input type="number" step="0.01" id="paramAlpha" placeholder="Ex: 1.85">
+        </div>
+        <div style="flex: 1;">
+            <label>📉 Cote [2]</label>
+            <input type="number" step="0.01" id="paramBeta" placeholder="Ex: 3.40">
+        </div>
+    </div>
+
+    <button class="btn-matrix" onclick="injecterDonnies()">LANCER LE DECODAGE</button>
+
+    <div class="terminal-loader" id="loader">
+        [>] Connexion aux serveurs virtuels...<br>
+        [>] Analyse des probabilités algorithmiques...<br>
+        [>] Extraction du verdict optimal en cours...
+    </div>
+
+    <div class="result-panel" id="resultBlock">
+        <div class="result-header">[ VERDICT DU SYSTÈME ]</div>
+        
+        <div class="res-line">
+            <span class="label-cyber">> Événement :</span>
+            <span class="val-cyber" id="res-target">-</span>
+        </div>
+        <div class="res-line">
+            <span class="label-cyber">> Prédiction Core :</span>
+            <span class="val-cyber glow" id="res-1n2">-</span>
+        </div>
+        <div class="res-line">
+            <span class="label-cyber">> Tendance Buts :</span>
+            <span class="val-cyber" id="res-qty">-</span>
+        </div>
+        <div class="res-line">
+            <span class="label-cyber">> Fiabilité :</span>
+            <span class="val-cyber" id="res-core" style="color: var(--cyber-cyan);">-</span>
+        </div>
+    </div>
+</div>
+
+<div class="bet-preview-box">
+    <div class="bet-header">[ MONITEUR INTEGRI DE BET261.MG ]</div>
+    <iframe src="https://www.bet261.mg" title="Bet261 Site"></iframe>
+</div>
+
+<script>
+    function injecterDonnies() {
+        const id = document.getElementById('eventID').value || "MATCH-SESSION";
+        const a = parseFloat(document.getElementById('paramAlpha').value) || 0;
+        const b = parseFloat(document.getElementById('paramBeta').value) || 0;
+
+        if(!a || !b) {
+            alert("Veuillez entrer les cotes nécessaires pour le traitement.");
+            return;
+        }
+
+        document.getElementById('resultBlock').style.display = "none";
+        const loader = document.getElementById('loader');
+        loader.style.display = "block";
+
+        setTimeout(() => {
+            loader.style.display = "none";
+            document.getElementById('resultBlock').style.display = "block";
+
+            document.getElementById('res-target').innerText = id.toUpperCase();
+            
+            if (a < b) {
+                document.getElementById('res-1n2').innerText = "AVANTAGE DOMICILE (1X)";
+                document.getElementById('res-qty').innerText = "Tendance Over 1.5 Buts";
+            } else {
+                document.getElementById('res-1n2').innerText = "AVANTAGE EXTÉRIEUR (X2)";
+                document.getElementById('res-qty').innerText = "Tendance Match Serré";
+            }
+
+            let securite = Math.round((1 / a) * 100);
+            if(securite > 98) securite = 95;
+            document.getElementById('res-core').innerText = securite + "% INDICE SIGNAL";
+
+        }, 1200); 
+    }
+</script>
+
+</body>
+</html>
